@@ -69,7 +69,7 @@ The `macos` submodule also carries the small tools and configs (brew-tree, kitty
 | <kbd>⌃S</kbd> <kbd>M</kbd> / <kbd>⌃S</kbd> <kbd>W</kbd> | Remember the app's layout / workspace |
 | <kbd>⌃S</kbd> <kbd>Esc</kbd> | Reload the config |
 | <kbd>⌥⇧↩</kbd> | Switch between the top bar and the macOS menu bar |
-| <kbd>⌥D</kbd> / <kbd>⌥⇧D</kbd> | Finder here / Documents in a new Finder window |
+| <kbd>⌥D</kbd> | Finder here |
 | <kbd>⌥G</kbd> | Browser on workspace 1 |
 | <kbd>⌥⇧V</kbd> | Clipboard history, searchable |
 | <kbd>⌥O</kbd> / <kbd>⌥I</kbd> | Screenshot → text / LaTeX formula, copied |

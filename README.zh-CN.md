@@ -69,7 +69,7 @@ fantastic-i3 setup
 | <kbd>⌃S</kbd> <kbd>M</kbd> / <kbd>⌃S</kbd> <kbd>W</kbd> | 记住当前应用的布局 / 工作区 |
 | <kbd>⌃S</kbd> <kbd>Esc</kbd> | 重新加载配置 |
 | <kbd>⌥⇧↩</kbd> | 在顶栏和系统菜单栏之间切换 |
-| <kbd>⌥D</kbd> / <kbd>⌥⇧D</kbd> | 在这里开 Finder / 新开 Finder 窗口打开文稿 |
+| <kbd>⌥D</kbd> | 在这里开 Finder |
 | <kbd>⌥G</kbd> | 工作区 1 的浏览器 |
 | <kbd>⌥⇧V</kbd> | 剪贴板历史，能搜索 |
 | <kbd>⌥O</kbd> / <kbd>⌥I</kbd> | 截图识字 / 截图识公式（LaTeX），复制到剪贴板 |
