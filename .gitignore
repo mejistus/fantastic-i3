@@ -1,12 +1,12 @@
-# macOS Finder 的文件夹显示设置
+# How macOS Finder shows folders
 .DS_Store
 
-# Claude Code 的本地文件（会话设置、临时工作区）
+# Local files of Claude Code (session settings, temporary worktrees)
 .claude/
 .opencode/
-# Linux 上 ~/.config 下的配置文件夹整个链接到这个仓库。应用自己写的状态、本机生成的文件留在本机，不进仓库：
-# 输入法的键盘布局缓存、GTK 文件选择器的状态和书签、KDE 生成的 GTK 配色和窗口按钮图标、
-# 主题安装器建的指向 /usr/share/themes 的链接、本机装的 Kvantum 主题、崩溃日志、应用写配置时的临时文件
+# On Linux the folders in ~/.config are links to this repo. What apps write there themselves stays on this machine:
+# the keyboard layout cache of the input method, state and bookmarks of the GTK file chooser, GTK colours and window button icons made by KDE,
+# links to /usr/share/themes made by theme installers, Kvantum themes installed here, crash logs, and temporary files of apps saving their settings
 fcitx5/conf/cached_layouts
 gtk-2.0/gtkfilechooser.ini
 gtk-3.0/bookmarks

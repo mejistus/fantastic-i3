@@ -1,25 +1,25 @@
 [Hotkey]
-# 按住切換鍵的修飾鍵時進行輪換切換
+# Enumerate when holding modifier of Toggle key
 EnumerateWithTriggerKeys=False
-# 啟用輸入法
+# Activate Input Method
 ActivateKeys=
-# 停用輸入法
+# Deactivate Input Method
 DeactivateKeys=
-# 臨時切換輸入法
+# Temporarily Toggle Input Method
 AltTriggerKeys=
-# 枚舉輸入法向前
+# Enumerate Input Method Forward
 EnumerateForwardKeys=
-# 枚舉輸入法向後
+# Enumerate Input Method Backward
 EnumerateBackwardKeys=
-# 枚舉時略過第一個輸入法
+# Skip first input method while enumerating
 EnumerateSkipFirst=False
-# 枚舉輸入法群組向前
+# Enumerate Input Method Group Forward
 EnumerateGroupForwardKeys=
-# 枚舉輸入法群組向後
+# Enumerate Input Method Group Backward
 EnumerateGroupBackwardKeys=
-# 切換內嵌預編輯區域
+# Toggle embedded preedit
 TogglePreedit=
-# 觸發修飾鍵快捷鍵的時限（毫秒）
+# Time limit in milliseconds for triggering modifier key shortcuts
 ModifierOnlyKeyTimeout=250
 
 [Hotkey/TriggerKeys]
@@ -40,25 +40,25 @@ ModifierOnlyKeyTimeout=250
 [Behavior]
 # Activate input method by default
 ActiveByDefault=False
-# 重新聚焦時重設狀態
+# Reset state on Focus In
 resetStateWhenFocusIn=No
-# 共享輸入法狀態
+# Share Input State
 ShareInputState=No
-# 在應用程式中顯示預編輯
+# Show preedit in application
 PreeditEnabledByDefault=True
-# 當切換輸入法時顯示輸入法資訊
+# Show Input Method Information when switch input method
 ShowInputMethodInformation=True
-# 當切換輸入焦點時顯示輸入法資訊
+# Show Input Method Information when changing focus
 showInputMethodInformationWhenFocusIn=False
-# 顯示緊湊的輸入法訊息
+# Show compact input method information
 CompactInputMethodInformation=True
-# 顯示第一個輸入法資訊
+# Show first input method information
 ShowFirstInputMethodInformation=True
 # Default Candidates per page
 DefaultPageSize=10
-# 覆蓋 XKB 選項
+# Override XKB Option
 OverrideXkbOption=False
-# 自訂 XKB 選項
+# Custom XKB Option
 CustomXkbOption=
 # Force Enabled Addons
 EnabledAddons=
@@ -66,10 +66,10 @@ EnabledAddons=
 DisabledAddons=
 # Preload input method to be used by default
 PreloadInputMethod=True
-# 允許在密碼輸入框中使用輸入法
+# Allow input method in the password field
 AllowInputMethodForPassword=False
-# 輸入密碼時顯示預編輯文本
+# Show preedit text when typing password
 ShowPreeditForPassword=False
-# 儲存使用者數據的時間間隔（以分鐘為單位）
+# Interval of saving user data in minutes
 AutoSavePeriod=30
 

@@ -5,7 +5,7 @@ import re
 
 polybar = os.path.join(os.getenv("HOME"), ".config/polybar") 
 config = os.path.join(polybar, "module_list.ini")
-# config 内容为include-file = ~/.config/polybar/combination/c2.ini
+# config contains include-file = ~/.config/polybar/combination/c2.ini
 mode_dict={
     1:"*",
     2:"*",

@@ -55,7 +55,7 @@ payload = {
 r = requests.post(url, json=payload, stream=True)
 
 buf = ""
-FLUSH_CHARS = 1        # ⭐ 调这个：8~20 都可以
+FLUSH_CHARS = 1        # tune this: anything from 8 to 20 works
 SOFT_PUNCT = ("，", "。", "；", ",", ".", ";", "\n")
 
 for line in r.iter_lines():
@@ -68,12 +68,12 @@ for line in r.iter_lines():
 
     buf += chunk
 
-    # 条件刷新
+    # flush when enough has arrived
     if len(buf) >= FLUSH_CHARS or chunk.endswith(SOFT_PUNCT):
         print(buf, end="", flush=True)
         buf = ""
 
-# 收尾
+# the rest
 if buf:
     print(buf, end="", flush=True)
 PY

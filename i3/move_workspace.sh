@@ -1,9 +1,9 @@
 #!/usr/bin/bash
 
-# 获取参数，默认为next
+# The direction, next by default
 direction=${1:-next}
 
-# 根据参数决定加减
+# Up or down?
 if [[ $direction == "prev" ]]; then
     operator="-"
 else

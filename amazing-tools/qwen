@@ -3,7 +3,7 @@
 import sys, json, requests, os, re, pathlib
 
 # ======================
-# 基本配置
+# Settings
 # ======================
 url = "http://localhost:11434/api/chat"
 model = os.environ.get("OLLAMA_CHAT_MODEL", "qwen2.5:7b")
@@ -14,13 +14,13 @@ cache_dir.mkdir(parents=True, exist_ok=True)
 history_file = cache_dir / "messages.list"
 
 # ======================
-# 处理 prompt
+# The prompt
 # ======================
 prompt = ' '.join(sys.argv[1:])
 prompt = re.sub(r'(?<![A-Za-z]) | (?![A-Za-z])', '', prompt)
 
 # ======================
-# 读取历史上下文
+# Load the conversation so far
 # ======================
 messages = []
 
@@ -34,7 +34,7 @@ if history_file.exists():
 
 messages = messages[-MAX_MESSAGES:]
 # ======================
-# system prompt（只加一次）
+# The system prompt, added only once
 # ======================
 if not messages or messages[0].get("role") != "system":
     messages.insert(0, {
@@ -51,14 +51,14 @@ if not messages or messages[0].get("role") != "system":
         )
     })
 
-# 当前 user 消息
+# The new user message
 messages.append({
     "role": "user",
     "content": prompt
 })
 
 # ======================
-# 发请求
+# Send the request
 # ======================
 payload = {
     "model": model,
@@ -69,7 +69,7 @@ payload = {
 r = requests.post(url, json=payload, stream=True)
 
 # ======================
-# 流式输出 + 收集 assistant 回复
+# Stream the output and collect the reply
 # ======================
 buf = ""
 assistant_reply = ""
@@ -96,7 +96,7 @@ if buf:
     print(buf, end="", flush=True)
 
 # ======================
-# 保存对话到 history
+# Save the conversation to the history
 # ======================
 with open(history_file, "a", encoding="utf-8") as f:
     f.write(json.dumps({"role": "user", "content": prompt}, ensure_ascii=False) + "\n")

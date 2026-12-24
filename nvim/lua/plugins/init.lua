@@ -41,10 +41,10 @@ return {
             modes = {
                 char = {
                     keys = {
-                        ["f"] = false, -- 禁用 f
-                        ["t"] = false, -- 禁用 t
-                        ["F"] = false, -- 可选：禁用大写 F
-                        ["T"] = false, -- 可选：禁用大写 T
+                        ["f"] = false, -- f off
+                        ["t"] = false, -- t off
+                        ["F"] = false, -- optional: F off
+                        ["T"] = false, -- optional: T off
                     },
                 },
             },

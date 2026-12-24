@@ -6,7 +6,7 @@ feh --bg-fill /usr/share/backgrounds/backgound &
 fcitx5 -r &
 eval $(gnome-keyring-daemon --start --components=secrets) >/dev/null 2>&1
 clipit &
-pgrep -u "$USER" -x touchegg >/dev/null || touchegg &   # 触控板手势的客户端（服务端是系统的 touchegg.service），i3 restart 时不重复起
+pgrep -u "$USER" -x touchegg >/dev/null || touchegg &   # the client for touchpad gestures (the server is the system's touchegg.service); not started twice when i3 restarts
 i3-auto-tiling &
 bash $HOME/.config/i3/NIC.sh
 xset r rate 300 50 &
