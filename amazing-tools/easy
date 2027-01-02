@@ -1,25 +1,25 @@
 #!/bin/bash
 
-# 定义 ANSI 转义序列
+# ANSI escape sequences
 ESC_SEQ="\033["
 
-# 定义文本样式
+# Text styles
 BOLD_STYLE="1m"
 RESET_STYLE="0m"
 
-# 定义颜色代码
+# Colours
 RED_COLOR="31"
 GREEN_COLOR="32"
 YELLOW_COLOR="33"
 BLUE_COLOR="34"
 PURPLE_COLOR="35"
-# 输出彩色粗体文本函数
+# Prints bold coloured text
 print_colored_bold_text() {
     local color=$1
     shift
     local text=$@
 
-  # 输出带有样式的文本
+  # Prints styled text
   echo -e "${ESC_SEQ}${BOLD_STYLE}${ESC_SEQ}${color}m${text}${ESC_SEQ}${RESET_STYLE}"
 }
 
@@ -44,10 +44,10 @@ epurple() {
 }
 old_stty=$(stty -g)
 
-# 禁用终端的 CTRL-C 显示
+# Do not echo Ctrl-C in the terminal
 stty -echoctl
 
-# 存储初始目录状态
+# Remember what the directory contains at the start
 initial_files=$(ls)
 
 cleanup(){
@@ -57,7 +57,7 @@ cleanup(){
         rm -rf "$file"
     done
 }
-# 定义CTRL-C信号处理函数
+# What Ctrl-C does
 ctrl_c_handler() {
     epurple ""
     epurple "----------------Manual Ended----------------"
@@ -66,7 +66,7 @@ ctrl_c_handler() {
     exit 0
 }
 
-# 注册CTRL-C信号处理函数
+# Install the Ctrl-C handler
 trap ctrl_c_handler SIGINT
 
 clear
@@ -76,7 +76,7 @@ if [ $# == 0 ];then
 fi
 file=$1
 filename=${file%%.*}
-# 获取用户输入的文件名
+# The file name given by the user
 if [ ${file##*.} == "cpp" ]; then
     CC="clang++ --std=c++17 -w"
 elif [ ${file##*.} == "c" ]; then
@@ -154,7 +154,7 @@ fi
 egreen "$CC $file -o $filename"
 $CC $file -o $filename
 epurple ""
-# 判断编译是否成功
+# Did it compile?
 if [ $? -eq 0 ]
 then
     epurple "-------------Program Run Bellow-------------"

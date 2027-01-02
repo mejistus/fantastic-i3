@@ -3,10 +3,10 @@
 local on_attach = function(client, bufnr)
     local opts = { noremap = true, silent = true, buffer = bufnr }
 
-    -- 取消默认的 K 映射（可选）
+    -- Remove the default mapping of K (optional)
     vim.keymap.set("n", "K", "<C-u>", opts)
 
-    -- 设置 F 为 hover 文档
+    -- F shows the documentation
     vim.keymap.set("n", "F", vim.lsp.buf.hover, opts)
 end
 local on_init = require("nvchad.configs.lspconfig").on_init
@@ -33,7 +33,7 @@ vim.lsp.config("pyright", {
     on_attach = on_attach,
     capabilities = capabilities,
     settings = {
-        python = { -- ← 这一层不能少
+        python = { -- this level is required
             analysis = {
                 -- autoSearchPaths = true,
                 -- diagnosticMode = "workspace",

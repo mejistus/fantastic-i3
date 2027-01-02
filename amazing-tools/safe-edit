@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# 检查是否提供了文件参数
+# Without a file, just open the editor
 if [ "$#" -ne 1 ]; then
     "$EDITOR"
     exit 0
@@ -12,17 +12,17 @@ if [ ! -e "$file" ]; then
     "$EDITOR" "$file"
     exit 0
 fi
-# 检查文件是否可写
+# Is the file writable?
 if [ -w "$file" ]; then
-    # 用户有写权限，使用 $EDITOR
+    # It is: use $EDITOR
     if [ -z "$EDITOR" ]; then
         echo "Warning: \$EDITOR not set. Falling back to 'vim'."
         EDITOR="vim"
     fi
     "$EDITOR" "$file"
 else
-    # 用户无写权限，使用 sudoedit
+    # It is not: use sudoedit
     sudoedit "$file"
 fi
 
-# 世界和平
+# World peace

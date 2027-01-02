@@ -26,7 +26,7 @@ lazy.setup({
     },
     {
         "vhyrro/luarocks.nvim",
-        priority = 1001, -- 该插件需要在其他插件之前加载
+        priority = 1001, -- this plugin has to load before the others
         opts = {
             rocks = { "magick" },
         },
@@ -70,9 +70,9 @@ local italic_groups = {
 local function set_bold_only(group)
     local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = group, link = false })
     if ok and hl then
-        -- 取消 link
+        -- Remove the link
         vim.api.nvim_set_hl(0, group, {})
-        -- 显式设置 bold + 继承原属性（fg/bg/italic 等）
+        -- Set the style and keep the other attributes (fg, bg, …)
         vim.api.nvim_set_hl(0, group, vim.tbl_extend("force", hl, { bold = true }))
     else
         vim.api.nvim_set_hl(0, group, { bold = true })
@@ -81,9 +81,9 @@ end
 local function set_italic_only(group)
     local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = group, link = false })
     if ok and hl then
-        -- 取消 link
+        -- Remove the link
         vim.api.nvim_set_hl(0, group, {})
-        -- 显式设置 bold + 继承原属性（fg/bg/italic 等）
+        -- Set the style and keep the other attributes (fg, bg, …)
         vim.api.nvim_set_hl(0, group, vim.tbl_extend("force", hl, { italic = true }))
     else
         vim.api.nvim_set_hl(0, group, { italic = true })
@@ -100,7 +100,7 @@ local function enhance_syntax_highlighting()
     end
 end
 
--- 主题更换时重新执行
+-- Again whenever the colour scheme changes
 vim.api.nvim_create_autocmd("ColorScheme", {
     pattern = "*",
     callback = function()
@@ -110,7 +110,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 
 -----------------------------------------------------------
 dofile(vim.g.base46_cache .. "statusline")
--- 立即执行一次
+-- And once now
 require "nvchad.autocmds"
 
 local cmp = require("cmp")
@@ -119,19 +119,19 @@ cmp.setup({
 
     completion = {
         autocomplete = { require('cmp.types').cmp.TriggerEvent.TextChanged },
-        keyword_length = 1, -- 输入几个字符后才开始补全
-        debounce = 750,     -- 触发补全的最小间隔，单位为毫秒
+        keyword_length = 1, -- characters to type before completion starts
+        debounce = 750,     -- shortest time between completions, in milliseconds
     },
 
     mapping = {
         ["<C-b>"] = cmp.mapping.scroll_docs(-4),
         ["<C-f>"] = cmp.mapping.scroll_docs(4),
         -- ["<C-Space>"] = cmp.mapping.complete(),
-        ["<CR>"] = cmp.mapping.confirm({ select = true }), -- 确认选择
-        ["<Up>"] = cmp.mapping.select_prev_item(),         -- 上箭头选择上一个
-        ["<Down>"] = cmp.mapping.select_next_item(),       -- 下箭头选择下一个
-        ["<Tab>"] = nil,                                   -- 禁用 Tab 键导航（可选）
-        ["<S-Tab>"] = nil,                                 -- 禁用 Shift-Tab 键导航（可选）
+        ["<CR>"] = cmp.mapping.confirm({ select = true }), -- accept
+        ["<Up>"] = cmp.mapping.select_prev_item(),         -- previous
+        ["<Down>"] = cmp.mapping.select_next_item(),       -- next
+        ["<Tab>"] = nil,                                   -- Tab does not navigate (optional)
+        ["<S-Tab>"] = nil,                                 -- neither does Shift-Tab (optional)
     },
 })
 vim.schedule(function() require "mappings" end)
@@ -186,7 +186,7 @@ vim.g.vimtex_compiler_latexmk = {
     hooks = {},
     options = {
         '-verbose', '-file-line-error', '-shell-escape', '-synctex=1', '-interaction=nonstopmode',
-        -- '-aux-directory=build' -- 仅中间文件输出到 build 目录
+        -- '-aux-directory=build' -- only intermediate files go to build
     },
 }
 
@@ -426,7 +426,7 @@ require('im_select').setup({
 })
 
 
--- 覆盖 preview 动作（必须在 setup() 之前做）
+-- Replace the preview action (has to happen before setup())
 local oil = require("oil")
 local util = require("oil.util")
 
@@ -468,7 +468,7 @@ require("oil.actions").preview = {
         }
 
         if entry.type == "file" and ext and image_exts[ext:lower()] then
-            -- 正确打开并保持焦点在 oil buffer
+            -- Open it and keep the focus in the oil buffer
             local split = opts.split or "botright"
             local cmd = (opts.vertical and split .. " vsplit")
                 or (opts.horizontal and split .. " split")
@@ -476,7 +476,7 @@ require("oil.actions").preview = {
 
             vim.cmd(cmd)
             local preview_win = vim.api.nvim_get_current_win()
-            vim.cmd("wincmd p") -- ← 回到 oil buffer 保持焦点
+            vim.cmd("wincmd p") -- back to the oil buffer
 
             local buf = vim.api.nvim_create_buf(false, true)
             vim.api.nvim_win_set_buf(preview_win, buf)

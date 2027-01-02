@@ -132,7 +132,7 @@ end
 local function open_fanyi(text)
     text = vim.trim(text or '')
     if text == '' then
-        vim.notify('fanyi: 没有选中的文本', vim.log.levels.WARN)
+        vim.notify('fanyi: no text selected', vim.log.levels.WARN)
         return
     end
 
@@ -158,25 +158,25 @@ local function open_fanyi(text)
         end
     end
 
-    -- 列表形式不经过 shell，选中文本里的空格、引号、换行都不会被拆开
+    -- As a list it does not go through a shell, so spaces, quotes and line breaks in the selection stay together
     local ok, err = pcall(vim.fn.termopen, { 'fanyi', '--', text }, {
         on_exit = function(_, code)
             vim.schedule(function()
                 if not vim.api.nvim_buf_is_valid(buf) then
                     return
                 end
-                -- 翻译结束后按 q / Esc 关闭浮窗
+                -- q or Esc closes the window when the translation is done
                 vim.keymap.set({ 'n', 't' }, 'q', close, { buffer = buf, nowait = true, silent = true })
                 vim.keymap.set({ 'n', 't' }, '<Esc>', close, { buffer = buf, nowait = true, silent = true })
                 if code ~= 0 and code ~= 130 then
-                    vim.notify('fanyi 退出，状态码 ' .. code, vim.log.levels.WARN)
+                    vim.notify('fanyi exited with status ' .. code, vim.log.levels.WARN)
                 end
             end)
         end,
     })
     if not ok then
         close()
-        vim.notify('fanyi 启动失败: ' .. tostring(err), vim.log.levels.ERROR)
+        vim.notify('fanyi could not start: ' .. tostring(err), vim.log.levels.ERROR)
         return
     end
     vim.cmd('startinsert')
@@ -328,9 +328,9 @@ map('n', '<Leader>lrf', [[<cmd>Telescope lsp_references<CR>]],
 map('n', '<Leader>lty', [[<cmd>Telescope lsp_type_definitions<CR>]],
     { noremap = true, silent = true, desc = "Telescope lsp_type_definitions" })
 vim.keymap.set('n', '<space><Tab>', function()
-    -- 如果当前 buffer 是 oil 的话就关闭，否则打开
+    -- Close oil if this buffer is oil, otherwise open it
     if vim.bo.filetype == 'oil' then
-        vim.cmd('bd') -- 或者 :close，根据你的窗口管理方式决定
+        vim.cmd('bd') -- or :close, depending on how you use windows
     else
         require('oil').toggle_float()
     end

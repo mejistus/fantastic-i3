@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-天干地支卦象占卜脚本
-获取当前时辰信息，求卦象，用ASCII艺术展示
+I Ching divination with the heavenly stems and earthly branches
+Works out the traditional hour, draws a hexagram and shows it as ASCII art
 """
 
 import datetime
@@ -12,10 +12,10 @@ import hashlib
 
 class YiJingDivination:
     def __init__(self):
-        # 天干
+        # The ten heavenly stems
         self.tiangan = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"]
 
-        # 地支
+        # The twelve earthly branches
         self.dizhi = [
             "子",
             "丑",
@@ -31,7 +31,7 @@ class YiJingDivination:
             "亥",
         ]
 
-        # 时辰对应
+        # The hours of each branch
         self.shichen_map = {
             "子": (23, 1),
             "丑": (1, 3),
@@ -47,7 +47,7 @@ class YiJingDivination:
             "亥": (21, 23),
         }
 
-        # 八卦基本信息
+        # The eight trigrams
         self.bagua = {
             "乾": {"symbol": "☰", "binary": "111", "nature": "天", "direction": "西北"},
             "坤": {"symbol": "☷", "binary": "000", "nature": "地", "direction": "西南"},
@@ -59,7 +59,7 @@ class YiJingDivination:
             "兑": {"symbol": "☱", "binary": "011", "nature": "泽", "direction": "西"},
         }
 
-        # 64卦卦辞（选取部分经典卦辞）
+        # The texts of the 64 hexagrams (classical judgements, a selection)
         self.liushisi_gua = {
 "乾乾": {"name": "乾为天", "text": """乾。元，亨，利，贞。
 象曰：天行健，君子以自强不息。"""},
@@ -255,14 +255,14 @@ class YiJingDivination:
         }
 
 
-        # 卦象缓存，防止短时间内重复卜卦
+        # Cache, so that asking again soon gives the same hexagram
         self._gua_cache = {}
-        self._cache_duration = 24 * 60 * 60  # 缓存30分钟（1800秒）
+        self._cache_duration = 24 * 60 * 60  # one day, in seconds
 
     def get_time_seed(self):
-        """获取基于时间的种子，用于确保同一时段内结果相同"""
+        """A seed from the time, so that the result stays the same within one period"""
         now = datetime.datetime.now()
-        # 以30分钟为单位生成种子，确保30分钟内卦象相同
+        # One seed per 30 minutes: the same hexagram for that long
         time_unit = now.replace(
             minute=(now.minute // (24 * 60)) * (24 * 60), second=0, microsecond=0
         )
@@ -270,18 +270,18 @@ class YiJingDivination:
         return hashlib.md5(time_str.encode()).hexdigest()[:8]
 
     def get_current_ganzhi_time(self):
-        """获取当前天干地支时辰信息"""
+        """The current year and hour in stems and branches"""
         now = datetime.datetime.now()
         year = now.year
         month = now.month
         day = now.day
         hour = now.hour
 
-        # 计算年份天干地支（简化算法）
+        # Stem and branch of the year (simplified)
         year_tiangan = self.tiangan[(year - 4) % 10]
         year_dizhi = self.dizhi[(year - 4) % 12]
 
-        # 计算时辰地支
+        # Branch of the hour
         for shichen, (start_hour, end_hour) in self.shichen_map.items():
             if start_hour <= hour < end_hour or (
                 start_hour > end_hour and (hour >= start_hour or hour < end_hour)
@@ -289,7 +289,7 @@ class YiJingDivination:
                 current_shichen = shichen
                 break
 
-        # 计算时辰天干（简化）
+        # Stem of the hour (simplified)
         shichen_index = self.dizhi.index(current_shichen)
         shichen_tiangan = self.tiangan[(day * 2 + shichen_index) % 10]
 
@@ -300,14 +300,14 @@ class YiJingDivination:
         }
 
     def divine_gua(self):
-        """占卜获取卦象，同一时段内结果相同"""
+        """Draws a hexagram, the same one within one period"""
         time_seed = self.get_time_seed()
 
-        # 检查缓存
+        # Look in the cache
         if time_seed in self._gua_cache:
             return self._gua_cache[time_seed]
 
-        # 清理过期缓存
+        # Remove what has expired
         current_time = datetime.datetime.now()
         expired_keys = []
         for key, (result, timestamp) in self._gua_cache.items():
@@ -317,16 +317,16 @@ class YiJingDivination:
         for key in expired_keys:
             del self._gua_cache[key]
 
-        # 使用时间种子设置随机数种子
+        # Seed the random numbers with the time
         random.seed(int(time_seed, 16)+hash(args.bu))
 
-        # 随机选择上下两卦
+        # Pick the upper and lower trigram
         shangua = random.choice(list(self.bagua.keys()))
         xiagua = random.choice(list(self.bagua.keys()))
 
         gua_combination = f"{shangua}{xiagua}"
 
-        # 获取卦辞，如果没有则使用默认
+        # Its text, or a default one
         gua_info = self.liushisi_gua.get(
             gua_combination,
             {
@@ -344,51 +344,51 @@ class YiJingDivination:
             "text": gua_info["text"],
         }
 
-        # 缓存结果
+        # Cache the result
         self._gua_cache[time_seed] = (result, current_time)
 
         return result
 
     def get_ascii_gua(self, gua_name):
-        """获取卦象的ASCII艺术表示"""
-        # 八卦的ASCII艺术表示（用线条表示阴阳爻）
+        """A trigram as ASCII art"""
+        # The trigrams in ASCII, yin and yang as lines
         ascii_gua = {
-            "乾": [  # 三阳爻 ☰
+            "乾": [  # three yang ☰
                 "━━━━━━━",
                 "━━━━━━━",
                 "━━━━━━━",
             ],
-            "坤": [  # 三阴爻 ☷
+            "坤": [  # three yin ☷
                 "━━━ ━━━",
                 "━━━ ━━━",
                 "━━━ ━━━",
             ],
-            "震": [  # 一阳二阴 ☳
+            "震": [  # one yang, two yin ☳
                 "━━━ ━━━",
                 "━━━ ━━━",
                 "━━━━━━━",
             ],
-            "巽": [  # 二阳一阴 ☴
+            "巽": [  # two yang, one yin ☴
                 "━━━━━━━",
                 "━━━━━━━",
                 "━━━ ━━━",
             ],
-            "坎": [  # 阴阳阴 ☵
+            "坎": [  # yin, yang, yin ☵
                 "━━━ ━━━",
                 "━━━━━━━",
                 "━━━ ━━━",
             ],
-            "离": [  # 阳阴阳 ☲
+            "离": [  # yang, yin, yang ☲
                 "━━━━━━━",
                 "━━━ ━━━",
                 "━━━━━━━",
             ],
-            "艮": [  # 阳阴阴 ☶
+            "艮": [  # yang, yin, yin ☶
                 "━━━━━━━",
                 "━━━ ━━━",
                 "━━━ ━━━",
             ],
-            "兑": [  # 阴阳阳 ☱
+            "兑": [  # yin, yang, yang ☱
                 "━━━ ━━━",
                 "━━━━━━━",
                 "━━━━━━━",
@@ -397,36 +397,36 @@ class YiJingDivination:
         return ascii_gua.get(gua_name, ["Unknown", "Gua", "Symbol"])
 
     def create_ascii_art(self, gua_result, time_info, show=False):
-        """创建ASCII艺术展示"""
-        # 获取上下卦的ASCII表示
+        """Puts the whole picture together"""
+        # Both trigrams in ASCII
         shangua_ascii = self.get_ascii_gua(gua_result["shangua"])
         xiagua_ascii = self.get_ascii_gua(gua_result["xiagua"])
 
-        # 爻位说明
+        # Names of the lines
         yao_names = (
             ["上爻", "五爻", "四爻", "三爻", "二爻", "初爻"]
             if show
             else ["", "", "", "", "", ""]
         )
 
-        # 构建卦象显示部分
+        # The hexagram
         gua_display = ["┌─────────┐"]
-        all_yao = shangua_ascii + xiagua_ascii  # 从上到下：上卦三爻 + 下卦三爻
+        all_yao = shangua_ascii + xiagua_ascii  # from the top: three lines of the upper trigram, three of the lower
 
         for i, line in enumerate(all_yao):
-            if i == 3:  # 在上下卦之间添加分隔线
+            if i == 3:  # a line between the trigrams
                 gua_display.append("├─────────┤")
 
             yao_type = "阳" if "━━━━━━━" in line else "阴"
 
-            # 在第二爻（索引1）和第五爻（索引4）右侧添加卦名
-            if i == 1:  # 上卦第二爻右侧显示上卦名
+            # The names go to the right of the second (index 1) and fifth line (index 4)
+            if i == 1:  # the upper trigram
                 if show:
                     comment = f"  ← {yao_names[i]}（{yao_type}）"
                     gua_display.append(f"│ {line} │{gua_result['shangua']}{comment}")
                 else:
                     gua_display.append(f"│ {line} │{gua_result['shangua']}")
-            elif i == 4:  # 下卦第二爻右侧显示下卦名
+            elif i == 4:  # the lower trigram
                 if show:
                     comment = f"  ← {yao_names[i]}（{yao_type}）"
                     gua_display.append(f"│ {line} │{gua_result['xiagua']}{comment}")
@@ -441,15 +441,15 @@ class YiJingDivination:
 
         gua_display.append("└─────────┘")
 
-        # 构建输出内容（不显示时辰信息）
+        # The output, without the hour
         content_lines = []
 
-        # 添加卦象显示
+        # Add the hexagram
         content_lines.extend(gua_display)
 
         content_lines.append("")
 
-        # # 处理卦辞文本，自动换行
+        # # Wrap the text
         # wrapped_text = textwrap.fill(gua_result['text'], width=50)
         # content_lines.extend(wrapped_text.split('\n'))
 
@@ -457,14 +457,14 @@ class YiJingDivination:
 
 
 def main(args,show=False):
-    """主函数"""
+    """Runs it"""
     divination = YiJingDivination()
 
     time_info = divination.get_current_ganzhi_time()
     gua_result = divination.divine_gua()
     ascii_result = divination.create_ascii_art(gua_result, time_info, show)
     print(ascii_result)
-    # 返回结果字典
+    # Return the result as a dictionary
     result = {"guaxiang": gua_result["guaxiang"], "text": gua_result["text"]}
     return result
 
